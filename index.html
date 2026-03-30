@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>VALCRYN SPAMMER V4 | Media Support</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+
+        body {
+            background: #0a0000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 550px;
+            width: 100%;
+            background: #1a0000;
+            border: 3px solid #ff0000;
+            border-radius: 30px;
+            box-shadow: 0 0 40px rgba(255,0,0,0.4);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #2a0000;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #ff0000;
+        }
+
+        .title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #ff5555;
+            text-shadow: 0 0 10px red;
+        }
+
+        .subtitle {
+            color: #ff8888;
+            font-size: 0.7rem;
+            margin-top: 5px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-label {
+            color: #ff8888;
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            background: #0f0000;
+            border: 2px solid #550000;
+            border-radius: 20px;
+            padding: 12px 16px;
+            color: #ffaaaa;
+            font-size: 0.85rem;
+            outline: none;
+            font-family: monospace;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #ff0000;
+            box-shadow: 0 0 10px rgba(255,0,0,0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .row-2col {
+            display: flex;
+            gap: 12px;
+        }
+        .row-2col .input-group {
+            flex: 1;
+        }
+
+        /* Media Section */
+        .media-section {
+            background: #0f0000;
+            border: 2px dashed #660000;
+            border-radius: 20px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .media-preview {
+            margin-top: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .media-preview img, .media-preview video {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 15px;
+            border: 2px solid #ff0000;
+        }
+
+        .remove-media {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ff0000;
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .media-type-badge {
+            display: inline-block;
+            background: #2a0000;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-top: 8px;
+            color: #ff8888;
+        }
+
+        .btn-file {
+            background: #2a0000;
+            border: 2px solid #ff0000;
+            border-radius: 40px;
+            padding: 10px 20px;
+            color: #ff8888;
+            cursor: pointer;
+            display: inline-block;
+            margin: 5px;
+            font-size: 0.85rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .btn {
+            flex: 1;
+            background: #2a0000;
+            border: 2px solid #ff0000;
+            border-radius: 40px;
+            padding: 12px;
+            color: #ff8888;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-start {
+            background: #3f0000;
+            border-color: #ff6666;
+            color: #ffaaaa;
+        }
+
+        .btn-stop {
+            background: #1a0000;
+            border-color: #660000;
+            color: #aa5555;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .log-area {
+            background: #0a0000;
+            border: 2px solid #330000;
+            border-radius: 20px;
+            padding: 12px;
+            margin-top: 15px;
+            height: 180px;
+            overflow-y: auto;
+        }
+
+        .log-title {
+            color: #ff8888;
+            font-size: 0.7rem;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #330000;
+            padding-bottom: 4px;
+        }
+
+        .log-messages {
+            font-size: 0.7rem;
+            color: #aa6666;
+        }
+
+        .log-entry {
+            padding: 3px 0;
+            border-bottom: 1px dashed #220000;
+        }
+
+        .log-success { color: #88ff88; }
+        .log-error { color: #ff8888; }
+        .log-info { color: #ffaa66; }
+
+        .status-badge {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+        .status-idle { background: #666; }
+        .status-running { background: #ff0000; animation: pulse 1s infinite; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .footer {
+            background: #0a0000;
+            padding: 12px;
+            text-align: center;
+            border-top: 1px solid #330000;
+            color: #664444;
+            font-size: 0.65rem;
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #1a0000; }
+        ::-webkit-scrollbar-thumb { background: #ff0000; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">🚀 Valcryn.exe SPAMMER V4 🚀</div>
+            <div class="subtitle">Telegram Mass Messenger | Photo • Video • Document</div>
+        </div>
+
+        <div class="content">
+            <!-- Bot Token -->
+            <div class="input-group">
+                <div class="input-label">🤖 Bot Token (dari @BotFather)</div>
+                <input type="text" id="botToken" placeholder="1234567890:ABCdefGHIjklMNOpqrsTUVwxyz">
+            </div>
+
+            <!-- Target -->
+            <div class="input-group">
+                <div class="input-label">🎯 Target (Chat ID / Username)</div>
+                <input type="text" id="target" placeholder="123456789  atau @username">
+            </div>
+
+            <!-- Pesan Teks -->
+            <div class="input-group">
+                <div class="input-label">💬 Pesan Teks (opsional)</div>
+                <textarea id="message" placeholder="Pesan yang mau dikirim...&#10;Bisa pake HTML: &lt;b&gt;tebal&lt;/b&gt;"></textarea>
+            </div>
+
+            <!-- Media Upload -->
+            <div class="media-section">
+                <div class="input-label">📎 MEDIA (Foto/Video/Dokumen)</div>
+                <input type="file" id="mediaFile" accept="image/*,video/*,application/pdf,application/zip,text/plain" style="display: none;">
+                <button class="btn-file" id="selectMediaBtn">📷 Pilih dari Galeri</button>
+                <button class="btn-file" id="clearMediaBtn" style="border-color:#660000;">🗑️ Hapus Media</button>
+                <div id="mediaPreview" style="margin-top: 12px;"></div>
+                <div class="media-type-badge" id="mediaTypeBadge" style="display: none;"></div>
+            </div>
+
+            <!-- Jumlah & Delay -->
+            <div class="row-2col">
+                <div class="input-group">
+                    <div class="input-label">🔢 Jumlah Spam</div>
+                    <input type="number" id="jumlah" value="5" min="1" max="200">
+                </div>
+                <div class="input-group">
+                    <div class="input-label">⏱️ Delay (detik)</div>
+                    <input type="number" id="delay" value="2" min="0.5" step="0.5">
+                </div>
+            </div>
+
+            <!-- Type Media Send -->
+            <div class="input-group">
+                <div class="input-label">📤 Kirim Sebagai</div>
+                <select id="mediaType">
+                    <option value="photo">📸 Photo (jika gambar)</option>
+                    <option value="video">🎥 Video (jika video)</option>
+                    <option value="document">📄 Document (file lain)</option>
+                    <option value="auto">🤖 Auto Detect</option>
+                </select>
+            </div>
+
+            <!-- Buttons -->
+            <div class="btn-group">
+                <div class="btn btn-start" id="startBtn">🚀 START SPAM</div>
+                <div class="btn btn-stop" id="stopBtn">⏹️ STOP</div>
+            </div>
+
+            <!-- Log Area -->
+            <div class="log-area">
+                <div class="log-title">
+                    <span>📋 ACTIVITY LOG</span>
+                    <span><span class="status-badge status-idle" id="statusBadge"></span><span id="statusText">IDLE</span></span>
+                </div>
+                <div class="log-messages" id="logMessages">
+                    <div class="log-entry log-info">[!] Ready. Select media & enter bot token.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            🩸 Valcryn.exe V4 - MEDIA SPAMMER 🩸<br>
+            Support: Foto, Video, Dokumen | Gunakan dengan bijak
+        </div>
+    </div>
+
+    <script>
+        // ==================== VARIABLES ====================
+        let isSpamming = false;
+        let stopFlag = false;
+        let selectedFile = null;
+        let selectedFileType = null;
+        let selectedFileName = null;
+
+        // DOM Elements
+        const botTokenInput = document.getElementById('botToken');
+        const targetInput = document.getElementById('target');
+        const messageInput = document.getElementById('message');
+        const jumlahInput = document.getElementById('jumlah');
+        const delayInput = document.getElementById('delay');
+        const mediaTypeSelect = document.getElementById('mediaType');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const logContainer = document.getElementById('logMessages');
+        const statusBadge = document.getElementById('statusBadge');
+        const statusTextSpan = document.getElementById('statusText');
+        const mediaFileInput = document.getElementById('mediaFile');
+        const mediaPreviewDiv = document.getElementById('mediaPreview');
+        const mediaTypeBadge = document.getElementById('mediaTypeBadge');
+
+        // ==================== LOG FUNCTION ====================
+        function addLog(message, type = 'info') {
+            const logDiv = document.createElement('div');
+            logDiv.className = `log-entry log-${type}`;
+            const time = new Date().toLocaleTimeString();
+            logDiv.innerHTML = `[${time}] ${message}`;
+            logContainer.appendChild(logDiv);
+            logContainer.scrollTop = logContainer.scrollHeight;
+            while (logContainer.children.length > 100) logContainer.removeChild(logContainer.firstChild);
+        }
+
+        // ==================== MEDIA HANDLER ====================
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            selectedFile = file;
+            selectedFileName = file.name;
+            selectedFileType = file.type;
+            
+            // Preview
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const fileUrl = e.target.result;
+                let previewHtml = '';
+                
+                if (file.type.startsWith('image/')) {
+                    previewHtml = `
+                        <div class="media-preview">
+                            <img src="${fileUrl}" alt="preview">
+                            <div class="remove-media" onclick="clearMedia()">✖</div>
+                        </div>
+                    `;
+                    mediaTypeBadge.innerHTML = '🖼️ Image loaded';
+                } else if (file.type.startsWith('video/')) {
+                    previewHtml = `
+                        <div class="media-preview">
+                            <video controls style="max-height:180px;">
+                                <source src="${fileUrl}" type="${file.type}">
+                            </video>
+                            <div class="remove-media" onclick="clearMedia()">✖</div>
+                        </div>
+                    `;
+                    mediaTypeBadge.innerHTML = '🎥 Video loaded';
+                } else {
+                    previewHtml = `
+                        <div class="media-preview">
+                            <div style="background:#2a0000; padding:20px; border-radius:15px; text-align:center;">
+                                📄 ${file.name}<br>
+                                <span style="font-size:0.7rem;">${(file.size / 1024).toFixed(1)} KB</span>
+                            </div>
+                            <div class="remove-media" onclick="clearMedia()">✖</div>
+                        </div>
+                    `;
+                    mediaTypeBadge.innerHTML = '📄 Document loaded';
+                }
+                
+                mediaPreviewDiv.innerHTML = previewHtml;
+                mediaTypeBadge.style.display = 'inline-block';
+                addLog(`📎 Media loaded: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`, 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearMedia() {
+            selectedFile = null;
+            selectedFileType = null;
+            selectedFileName = null;
+            mediaFileInput.value = '';
+            mediaPreviewDiv.innerHTML = '';
+            mediaTypeBadge.style.display = 'none';
+            addLog(`🗑️ Media removed`, 'info');
+        }
+
+        // ==================== SEND MEDIA TO TELEGRAM ====================
+        async function sendMediaToTelegram(botToken, chatId, mediaFile, caption, mediaType) {
+            const formData = new FormData();
+            formData.append('chat_id', chatId);
+            formData.append('caption', caption);
+            formData.append('parse_mode', 'HTML');
+            formData.append('disable_notification', 'true');
+            
+            // Determine send type
+            let sendType = mediaType;
+            if (sendType === 'auto') {
+                if (mediaFile.type.startsWith('image/')) sendType = 'photo';
+                else if (mediaFile.type.startsWith('video/')) sendType = 'video';
+                else sendType = 'document';
+            }
+            
+            let url = `https://api.telegram.org/bot${botToken}/send${sendType.charAt(0).toUpperCase() + sendType.slice(1)}`;
+            if (sendType === 'photo') url = `https://api.telegram.org/bot${botToken}/sendPhoto`;
+            else if (sendType === 'video') url = `https://api.telegram.org/bot${botToken}/sendVideo`;
+            else url = `https://api.telegram.org/bot${botToken}/sendDocument`;
+            
+            if (sendType === 'photo') formData.append('photo', mediaFile);
+            else if (sendType === 'video') formData.append('video', mediaFile);
+            else formData.append('document', mediaFile);
+            
+            const response = await fetch(url, { method: 'POST', body: formData });
+            return await response.json();
+        }
+
+        async function sendTextOnly(botToken, chatId, message) {
+            const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: chatId,
+                    text: message,
+                    parse_mode: 'HTML',
+                    disable_notification: true
+                })
+            });
+            return await response.json();
+        }
+
+        // ==================== VALIDATIONS ====================
+        async function validateBotToken(token) {
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${token}/getMe`);
+                const data = await response.json();
+                if (data.ok) {
+                    addLog(`✅ Bot: @${data.result.username}`, 'success');
+                    return true;
+                }
+                addLog(`❌ Invalid token: ${data.description}`, 'error');
+                return false;
+            } catch (e) {
+                addLog(`❌ API error: ${e.message}`, 'error');
+                return false;
+            }
+        }
+
+        async function validateTarget(botToken, target) {
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: target,
+                        text: `🔍 Test connection`,
+                        disable_notification: true
+                    })
+                });
+                const result = await response.json();
+                if (result.ok) {
+                    addLog(`✅ Target valid. Chat ID: ${result.result.chat.id}`, 'success');
+                    return true;
+                }
+                addLog(`❌ Target error: ${result.description}`, 'error');
+                return false;
+            } catch (e) {
+                addLog(`❌ Cannot reach target: ${e.message}`, 'error');
+                return false;
+            }
+        }
+
+        // ==================== SPAM LOOP ====================
+        async function startSpam() {
+            if (isSpamming) { addLog(`⚠️ Spam already running!`, 'warning'); return; }
+            
+            const botToken = botTokenInput.value.trim();
+            const target = targetInput.value.trim();
+            const message = messageInput.value.trim();
+            const jumlah = parseInt(jumlahInput.value);
+            const delay = parseFloat(delayInput.value) * 1000;
+            const mediaType = mediaTypeSelect.value;
+            
+            if (!botToken) { addLog(`❌ Bot token required!`, 'error'); return; }
+            if (!target) { addLog(`❌ Target required!`, 'error'); return; }
+            if (!selectedFile && !message) { addLog(`❌ Need message OR media!`, 'error'); return; }
+            
+            const isValidBot = await validateBotToken(botToken);
+            if (!isValidBot) return;
+            
+            const isValidTarget = await validateTarget(botToken, target);
+            if (!isValidTarget) return;
+            
+            isSpamming = true;
+            stopFlag = false;
+            statusBadge.className = 'status-badge status-running';
+            statusTextSpan.innerText = 'SPAMMING';
+            startBtn.style.opacity = '0.5';
+            startBtn.style.pointerEvents = 'none';
+            
+            let successCount = 0, failCount = 0;
+            const hasMedia = !!selectedFile;
+            
+            addLog(`🚀 STARTING SPAM: ${jumlah}x to ${target}`, 'success');
+                if (hasMedia) addLog(`📎 With media: ${selectedFileName}`, 'success');
+            if (message) addLog(`💬 With caption: "${message.substring(0,50)}..."`, 'info');
+            addLog(`⏱️ Delay: ${delay/1000}s`, 'info');
+            
+            for (let i = 1; i <= jumlah; i++) {
+                if (stopFlag) { addLog(`⏹️ Stopped by user.`, 'warning'); break; }
+                
+                try {
+                    addLog(`📤 Sending ${i}/${jumlah}...`, 'info');
+                    let result;
+                    
+                    if (hasMedia) {
+                        // Clone file for each send (Telegram requires new blob)
+                        const mediaClone = await fetch(URL.createObjectURL(selectedFile)).then(r => r.blob());
+                        mediaClone.name = selectedFileName;
+                        result = await sendMediaToTelegram(botToken, target, mediaClone, message, mediaType);
+                    } else {
+                        result = await sendTextOnly(botToken, target, message);
+                    }
+                    
+                    if (result.ok) {
+                        successCount++;
+                        addLog(`✅ ${i}/${jumlah} sent`, 'success');
+                    } else {
+                        failCount++;
+                        addLog(`❌ Failed: ${result.description}`, 'error');
+                        if (result.description && result.description.includes('Too Many Requests')) {
+                            addLog(`⚠️ Rate limit! Waiting 5s...`, 'warning');
+                            await new Promise(r => setTimeout(r, 5000));
+                        }
+                        if (result.description && result.description.includes('blocked')) break;
+                    }
+                } catch (e) {
+                    failCount++;
+                    addLog(`❌ Error: ${e.message}`, 'error');
+                }
+                
+                if (i < jumlah && !stopFlag) await new Promise(r => setTimeout(r, delay));
+            }
+            
+            addLog(`━━━━━━━━━━━━━━━━━━━━━━`, 'info');
+            addLog(`📊 COMPLETE | ✅ ${successCount} | ❌ ${failCount}`, successCount > 0 ? 'success' : 'error');
+            
+            isSpamming = false;
+            statusBadge.className = 'status-badge status-idle';
+            statusTextSpan.innerText = 'IDLE';
+            startBtn.style.opacity = '1';
+            startBtn.style.pointerEvents = 'auto';
+        }
+        
+        function stopSpam() {
+            if (!isSpamming) { addLog(`⚠️ No active spam`, 'warning'); return; }
+            stopFlag = true;
+            addLog(`⏹️ Stopping...`, 'warning');
+        }
+        
+        // ==================== EVENT LISTENERS ====================
+        document.getElementById('selectMediaBtn').onclick = () => mediaFileInput.click();
+        document.getElementById('clearMediaBtn').onclick = clearMedia;
+        mediaFileInput.addEventListener('change', handleFileSelect);
+        startBtn.addEventListener('click', startSpam);
+        stopBtn.addEventListener('click', stopSpam);
+        
+        window.clearMedia = clearMedia;
+        
+        addLog(`🔥 Valcryn.exe Spammer V4 Ready`, 'success');
+        addLog(`📌 Support: Foto, Video, Dokumen`, 'info');
+    </script>
+</body>
+</html>
